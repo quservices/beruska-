@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cukrárna U Berušky — Koláče, zákusky a svatební výslužky</title>
+<meta name="description" content="Rodinná cukrárna s tradicí. Pečeme čerstvé koláče, zákusky, dorty a svatební výslužky podle původních receptur. Objednávky po telefonu." />
+<meta name="keywords" content="cukrárna, koláče, zákusky, dorty, svatební výslužky, cukroví, rodinná cukrárna, ruční výroba" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fdf8f2;
+  --cream-2:#f7ede1;
+  --beige:#ede0cc;
+  --pink:#f4d9d0;
+  --pink-soft:#fbe9e4;
+  --rose:#c98c7b;
+  --rose-dark:#a86555;
+  --brown:#5a3a2b;
+  --brown-soft:#7a5a48;
+  --gold:#c9a26b;
+  --text:#3a2a22;
+  --muted:#7a6b60;
+  --white:#ffffff;
+  --shadow-sm:0 4px 14px rgba(90,58,43,.08);
+  --shadow-md:0 10px 30px rgba(90,58,43,.12);
+  --shadow-lg:0 20px 50px rgba(90,58,43,.16);
+  --radius:18px;
+  --radius-lg:28px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text);line-height:1.65;font-weight:400;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--brown);letter-spacing:-.01em;line-height:1.2}
+h1{font-size:clamp(2.4rem,5vw,4.2rem)}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+h3{font-size:1.45rem}
+p{color:var(--muted)}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+
+.nav{position:sticky;top:0;z-index:100;background:rgba(253,248,242,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,162,107,.18);transition:all .3s ease}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--pink) 0%,var(--rose) 100%);display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.logo-mark svg{width:26px;height:26px;color:var(--white)}
+.logo-text{display:flex;flex-direction:column;line-height:1.1}
+.logo-text .name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--brown)}
+.logo-text .sub{font-size:.7rem;color:var(--rose);letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+
+.menu{display:flex;align-items:center;gap:6px;list-style:none}
+.menu a{padding:9px 14px;border-radius:10px;font-size:.92rem;font-weight:500;color:var(--text);transition:all .25s ease}
+.menu a:hover{background:var(--pink-soft);color:var(--rose-dark)}
+
+.nav-cta{background:var(--brown);color:var(--white);padding:10px 20px;border-radius:50px;font-size:.88rem;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:all .25s ease;box-shadow:var(--shadow-sm)}
+.nav-cta:hover{background:var(--rose-dark);transform:translateY(-2px);box-shadow:var(--shadow-md);color:var(--white)}
+
+.burger{display:none;background:none;border:none;cursor:pointer;width:42px;height:42px;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{display:block;width:24px;height:2px;background:var(--brown);border-radius:2px;transition:all .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.hero{position:relative;padding:80px 0 100px;background:linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,var(--pink-soft) 0%,transparent 70%);z-index:0}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--white);padding:8px 18px;border-radius:50px;font-size:.82rem;font-weight:500;color:var(--rose-dark);box-shadow:var(--shadow-sm);margin-bottom:24px}
+.hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--rose);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.6}}
+.hero h1{margin-bottom:22px}
+.hero h1 .accent{color:var(--rose-dark);font-style:italic}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:560px;margin-bottom:36px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:44px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:50px;font-weight:500;font-size:.97rem;border:none;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);font-family:inherit}
+.btn-primary{background:var(--brown);color:var(--white);box-shadow:0 8px 20px rgba(90,58,43,.25)}
+.btn-primary:hover{background:var(--rose-dark);transform:translateY(-3px);box-shadow:0 12px 28px rgba(168,101,85,.35);color:var(--white)}
+.btn-outline{background:var(--white);color:var(--brown);border:1.5px solid var(--beige)}
+.btn-outline:hover{border-color:var(--rose);color:var(--rose-dark);transform:translateY(-3px);box-shadow:var(--shadow-md)}
+
+.hero-trust{display:flex;gap:32px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--brown);font-weight:500}
+.trust-item svg{width:22px;height:22px;color:var(--rose)}
+
+.hero-visual{position:relative}
+.hero-img-main{border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;height:580px;object-fit:cover;transform:rotate(1deg)}
+.hero-badge{position:absolute;bottom:-30px;left:-30px;background:var(--white);padding:22px 26px;border-radius:20px;box-shadow:var(--shadow-md);display:flex;align-items:center;gap:14px;max-width:280px}
+.hero-badge-icon{width:48px;height:48px;border-radius:14px;background:var(--pink-soft);display:grid;place-items:center;flex-shrink:0}
+.hero-badge-icon svg{width:24px;height:24px;color:var(--rose-dark)}
+.hero-badge-text{font-size:.85rem;line-height:1.4}
+.hero-badge-text strong{display:block;color:var(--brown);font-size:1rem;margin-bottom:2px;font-family:'Cormorant Garamond',serif;font-weight:700}
+.hero-img-decor{position:absolute;top:-20px;right:-20px;width:130px;height:130px;border-radius:50%;background:var(--pink);opacity:.4;z-index:-1}
+
+section{padding:100px 0;position:relative}
+.section-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.section-eyebrow{display:inline-block;font-size:.8rem;font-weight:600;color:var(--rose-dark);letter-spacing:.22em;text-transform:uppercase;margin-bottom:14px}
+.section-head h2{margin-bottom:16px}
+.section-head p{font-size:1.05rem}
+
+.categories{background:var(--white)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.cat-card{background:var(--cream);border-radius:var(--radius-lg);overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1);box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.cat-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.cat-img-wrap{height:240px;overflow:hidden;position:relative}
+.cat-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.cat-card:hover .cat-img-wrap img{transform:scale(1.08)}
+.cat-body{padding:26px 24px 28px;display:flex;flex-direction:column;flex-grow:1}
+.cat-body h3{margin-bottom:10px;color:var(--brown)}
+.cat-body p{font-size:.94rem;margin-bottom:20px;flex-grow:1}
+.cat-link{color:var(--rose-dark);font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;transition:gap .25s ease}
+.cat-link:hover{gap:14px;color:var(--brown)}
+
+.about{background:var(--cream-2)}
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.about-imgs{position:relative;height:540px}
+.about-img-1,.about-img-2{position:absolute;border-radius:var(--radius-lg);box-shadow:var(--shadow-md);object-fit:cover}
+.about-img-1{width:65%;height:75%;top:0;left:0;z-index:2}
+.about-img-2{width:55%;height:60%;bottom:0;right:0;border:8px solid var(--cream-2)}
+.about-text h2{margin-bottom:20px}
+.about-text > p{font-size:1.05rem;margin-bottom:36px;color:var(--brown-soft)}
+.about-boxes{display:flex;flex-direction:column;gap:18px}
+.about-box{background:var(--white);padding:24px;border-radius:var(--radius);display:flex;gap:18px;box-shadow:var(--shadow-sm);transition:all .3s ease}
+.about-box:hover{transform:translateX(6px);box-shadow:var(--shadow-md)}
+.about-box-icon{width:48px;height:48px;border-radius:12px;background:var(--pink-soft);display:grid;place-items:center;flex-shrink:0}
+.about-box-icon svg{width:24px;height:24px;color:var(--rose-dark)}
+.about-box h4{font-size:1.15rem;color:var(--brown);margin-bottom:4px;font-family:'Cormorant Garamond',serif;font-weight:700}
+.about-box p{font-size:.92rem;line-height:1.55}
+
+.reviews{background:var(--white)}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.review-card{background:var(--cream);padding:32px 28px;border-radius:var(--radius-lg);position:relative;transition:all .3s ease}
+.review-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.review-quote{position:absolute;top:18px;right:24px;font-family:'Cormorant Garamond',serif;font-size:5rem;line-height:1;color:var(--pink);font-weight:700}
+.stars{display:flex;gap:3px;margin-bottom:16px}
+.stars svg{width:18px;height:18px;color:#e8b04a;fill:#e8b04a}
+.review-text{color:var(--brown-soft);font-size:.98rem;margin-bottom:22px;font-style:italic;position:relative;z-index:1}
+.review-author{display:flex;align-items:center;gap:14px}
+.review-avatar{width:44px;height:44px;border-radius:50%;background:var(--rose);color:var(--white);display:grid;place-items:center;font-weight:600;font-size:1.05rem;font-family:'Cormorant Garamond',serif}
+.review-author-info strong{display:block;color:var(--brown);font-size:.95rem;font-weight:600}
+.review-source{font-size:.78rem;color:var(--muted)}
+
+.why{background:var(--cream-2)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.why-card{background:var(--white);padding:42px 32px;border-radius:var(--radius-lg);text-align:center;transition:all .35s ease;border:1px solid transparent}
+.why-card:hover{transform:translateY(-8px);border-color:var(--pink);box-shadow:var(--shadow-md)}
+.why-icon{width:74px;height:74px;border-radius:20px;background:linear-gradient(135deg,var(--pink-soft) 0%,var(--pink) 100%);display:grid;place-items:center;margin:0 auto 22px}
+.why-icon svg{width:36px;height:36px;color:var(--rose-dark)}
+.why-card h3{margin-bottom:12px}
+.why-card p{font-size:.96rem}
+
+.process{background:var(--white)}
+.process-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:50px;align-items:start}
+.steps{display:flex;flex-direction:column;gap:22px}
+.step{display:flex;gap:24px;background:var(--cream);padding:30px 28px;border-radius:var(--radius-lg);transition:all .3s ease;position:relative;overflow:hidden}
+.step:hover{background:var(--pink-soft);transform:translateX(8px)}
+.step-num{width:54px;height:54px;border-radius:50%;background:var(--brown);color:var(--white);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;flex-shrink:0}
+.step h3{margin-bottom:6px;font-size:1.3rem}
+.step p{font-size:.94rem}
+
+.cta-box{background:linear-gradient(135deg,var(--brown) 0%,var(--rose-dark) 100%);color:var(--white);padding:42px 36px;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);position:sticky;top:100px;overflow:hidden}
+.cta-box h3{color:var(--white);margin-bottom:14px;font-size:1.6rem}
+.cta-box p{color:rgba(255,255,255,.88);margin-bottom:26px;font-size:.96rem}
+.cta-box .btn{background:var(--white);color:var(--brown)}
+.cta-box .btn:hover{background:var(--pink-soft);transform:translateY(-3px);color:var(--rose-dark)}
+.cta-box-deco{position:absolute;bottom:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.06)}
+
+.menu-section{background:var(--cream)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:50px}
+.filter-btn{padding:10px 22px;border-radius:50px;background:var(--white);color:var(--brown);border:1.5px solid var(--beige);font-family:inherit;font-size:.9rem;font-weight:500;cursor:pointer;transition:all .25s ease}
+.filter-btn:hover{border-color:var(--rose);color:var(--rose-dark)}
+.filter-btn.active{background:var(--brown);color:var(--white);border-color:var(--brown)}
+
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.product{background:var(--white);border-radius:var(--radius-lg);overflow:hidden;transition:all .35s ease;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.product:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.product-img{height:220px;overflow:hidden;position:relative}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.product:hover .product-img img{transform:scale(1.08)}
+.product-tag{position:absolute;top:14px;left:14px;background:var(--white);padding:5px 12px;border-radius:50px;font-size:.75rem;font-weight:600;color:var(--rose-dark);box-shadow:var(--shadow-sm)}
+.product-body{padding:22px 22px 24px;display:flex;flex-direction:column;flex-grow:1}
+.product h4{font-size:1.25rem;margin-bottom:6px;color:var(--brown);font-family:'Cormorant Garamond',serif;font-weight:700}
+.product-desc{font-size:.88rem;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.product-allergens{font-size:.76rem;color:var(--brown-soft);background:var(--cream);padding:7px 10px;border-radius:8px;margin-bottom:16px}
+.product-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;border-top:1px solid var(--beige)}
+.product-price{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--brown)}
+.product-price small{font-size:.75rem;color:var(--muted);font-weight:400;font-family:'Inter',sans-serif}
+.product-btn{background:var(--pink-soft);color:var(--rose-dark);padding:8px 16px;border-radius:50px;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;transition:all .25s ease}
+.product-btn:hover{background:var(--rose);color:var(--white)}
+
+.wedding{background:linear-gradient(135deg,var(--pink-soft) 0%,var(--cream-2) 100%);position:relative;overflow:hidden}
+.wedding::before{content:'';position:absolute;top:50px;right:-100px;width:380px;height:380px;border-radius:50%;background:rgba(244,217,208,.5)}
+.wedding-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center;position:relative;z-index:1}
+.wedding-img{border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);height:520px;object-fit:cover;width:100%}
+.wedding-text h2{margin-bottom:18px}
+.wedding-text > p{font-size:1.05rem;margin-bottom:32px}
+.wedding-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:32px}
+.wedding-tag{background:var(--white);padding:16px 20px;border-radius:14px;display:flex;align-items:center;gap:12px;font-weight:500;color:var(--brown);font-size:.95rem;transition:all .25s ease}
+.wedding-tag:hover{transform:translateX(4px);box-shadow:var(--shadow-sm)}
+.wedding-tag svg{width:22px;height:22px;color:var(--rose);flex-shrink:0}
+
+.seasonal{background:var(--white)}
+.season-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.season-card{position:relative;height:340px;border-radius:var(--radius-lg);overflow:hidden;cursor:pointer;transition:all .35s ease}
+.season-card:hover{transform:translateY(-8px)}
+.season-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.season-card:hover img{transform:scale(1.1)}
+.season-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(58,42,34,.85) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:28px 26px;color:var(--white)}
+.season-overlay h3{color:var(--white);font-size:1.4rem;margin-bottom:6px}
+.season-overlay p{color:rgba(255,255,255,.85);font-size:.88rem}
+
+.contact{background:var(--cream-2)}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:50px}
+.contact-card{background:var(--white);padding:32px 28px;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);transition:all .3s ease;display:flex;flex-direction:column}
+.contact-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md)}
+.contact-icon{width:54px;height:54px;border-radius:14px;background:var(--pink-soft);display:grid;place-items:center;margin-bottom:20px}
+.contact-icon svg{width:26px;height:26px;color:var(--rose-dark)}
+.contact-card h4{font-size:1.2rem;margin-bottom:8px;color:var(--brown);font-family:'Cormorant Garamond',serif;font-weight:700}
+.contact-card .label{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:var(--rose-dark);font-weight:600;margin-bottom:10px}
+.contact-card .value{font-size:1.05rem;color:var(--brown);font-weight:500;margin-bottom:18px;line-height:1.5}
+.contact-card .btn{margin-top:auto;align-self:flex-start;padding:11px 22px;font-size:.88rem}
+
+.contact-info{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:var(--white);padding:36px;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.info-block h4{font-family:'Cormorant Garamond',serif;color:var(--brown);font-size:1.25rem;margin-bottom:14px;font-weight:700}
+.hours-list{list-style:none}
+.hours-list li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--beige);font-size:.94rem}
+.hours-list li:last-child{border:none}
+.hours-list .day{color:var(--brown);font-weight:500}
+.hours-list .time{color:var(--muted)}
+.address-info{display:flex;flex-direction:column;gap:8px;color:var(--brown-soft)}
+.address-info strong{color:var(--brown);font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700}
+
+.footer{background:var(--brown);color:rgba(255,255,255,.78);padding:80px 0 30px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:50px;margin-bottom:50px}
+.footer h4{color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:20px;font-weight:700}
+.footer .logo-text .name{color:var(--white)}
+.footer .logo-text .sub{color:var(--pink)}
+.footer-slogan{margin-top:18px;font-size:.95rem;line-height:1.7;max-width:300px;color:rgba(255,255,255,.7)}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer ul a{font-size:.94rem;color:rgba(255,255,255,.72);transition:color .25s}
+.footer ul a:hover{color:var(--pink)}
+.footer-contact{display:flex;flex-direction:column;gap:12px;font-size:.94rem;color:rgba(255,255,255,.72)}
+.footer-contact a:hover{color:var(--pink)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.85rem;color:rgba(255,255,255,.55)}
+
+.fade-in{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.4,0,.2,1)}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+@media (max-width:1024px){
+  .cat-grid,.products,.season-grid{grid-template-columns:repeat(2,1fr)}
+  .review-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid,.about-grid,.process-wrap,.wedding-grid{grid-template-columns:1fr;gap:50px}
+  .footer-grid{grid-template-columns:repeat(2,1fr);gap:40px}
+  .contact-grid{grid-template-columns:1fr;gap:18px}
+  .contact-info{grid-template-columns:1fr}
+  .about-imgs{height:420px}
+  .hero-img-main{height:480px}
+  .cta-box{position:static}
+}
+@media (max-width:720px){
+  section{padding:70px 0}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--white);flex-direction:column;align-items:stretch;padding:20px;gap:4px;box-shadow:var(--shadow-md);border-top:1px solid var(--beige)}
+  .menu.open{display:flex}
+  .menu a{padding:13px 16px;border-radius:10px}
+  .burger{display:flex}
+  .nav-cta{display:none}
+  .cat-grid,.products,.season-grid,.review-grid,.why-grid,.wedding-cards{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:32px}
+  .hero{padding:50px 0 80px}
+  .hero-img-main{height:380px}
+  .about-imgs{height:380px}
+  .hero-badge{left:50%;transform:translateX(-50%);bottom:-25px}
+  .review-grid{gap:20px}
+  .cta-box{padding:32px 26px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      </div>
+      <div class="logo-text">
+        <span class="name">U Berušky</span>
+        <span class="sub">Rodinná cukrárna</span>
+      </div>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#home">Domů</a></li>
+      <li><a href="#nabidka">Nabídka</a></li>
+      <li><a href="#about">O nás</a></li>
+      <li><a href="#svatby">Svatby</a></li>
+      <li><a href="#sezonni">Sezónní</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <a href="tel:+420724000000" class="nav-cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+      Zavolat
+    </a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text fade-in">
+        <span class="hero-eyebrow"><span class="dot"></span> Pečeme každý den od roku 1998</span>
+        <h1>Koláče a zákusky <span class="accent">podle rodinných</span> receptur.</h1>
+        <p class="hero-sub">Každý den pro vás pečeme čerstvé koláče, zákusky, dorty a svatební výslužky. Vyberte si z nabídky a objednávku jednoduše domluvíme po telefonu.</p>
+        <div class="hero-cta">
+          <a href="#nabidka" class="btn btn-primary">
+            Prohlédnout nabídku
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="tel:+420724000000" class="btn btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            Zavolat a objednat
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Ruční výroba
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Denně čerstvě pečeno
+          </div>
+          <div class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            Rodinné receptury
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual fade-in">
+        <div class="hero-img-decor"></div>
+        <img class="hero-img-main" src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900&q=80" alt="Čerstvé koláče a zákusky" />
+        <div class="hero-badge">
+          <div class="hero-badge-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="hero-badge-text">
+            <strong>4,9 z 5 hvězdiček</strong>
+            Hodnocení od více než 380 zákazníků
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="categories">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-eyebrow">Co u nás najdete</span>
+      <h2>Sladké i slané s rodinnou péčí</h2>
+      <p>Vyberte si z naší pestré nabídky. Vše pečeme ručně, z poctivých surovin a podle receptur, které se u nás osvědčily.</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card fade-in">
+        <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80" alt="Koláče a frgály"/></div>
+        <div class="cat-body">
+          <h3>Koláče a frgály</h3>
+          <p>Tradiční koláče z poctivého těsta, plněné tvarohem, mákem, ořechy nebo povidly.</p>
+          <a href="#nabidka" class="cat-link">Prohlédnout koláče <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+      <div class="cat-card fade-in">
+        <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80" alt="Zákusky a dezerty"/></div>
+        <div class="cat-body">
+          <h3>Zákusky a dezerty</h3>
+          <p>Řezy, rolády, dorty, mini zákusky i dezerty do vitríny nebo na objednávku.</p>
+          <a href="#nabidka" class="cat-link">Vybrat zákusky <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+      <div class="cat-card fade-in">
+        <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80" alt="Svatby a výslužky"/></div>
+        <div class="cat-body">
+          <h3>Svatby a výslužky</h3>
+          <p>Koláčky, cukroví a sladké krabičky na svatby, křtiny, oslavy i firemní akce.</p>
+          <a href="#svatby" class="cat-link">Sestavit výslužky <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+      <div class="cat-card fade-in">
+        <div class="cat-img-wrap"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&q=80" alt="Chlebíčky"/></div>
+        <div class="cat-body">
+          <h3>Chlebíčky a slané pečivo</h3>
+          <p>Slané občerstvení na oslavy, porady, návštěvy i rodinné akce.</p>
+          <a href="#nabidka" class="cat-link">Zobrazit slané pečivo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-imgs fade-in">
+        <img class="about-img-1" src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=600&q=80" alt="Cukrárna"/>
+        <img class="about-img-2" src="https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?w=500&q=80" alt="Ruční výroba"/>
+      </div>
+      <div class="about-text fade-in">
+        <span class="section-eyebrow">O nás</span>
+        <h2>Rodinná cukrárna s opravdovým řemeslem</h2>
+        <p>Jsme rodinná cukrárna, která si zakládá na poctivé výrobě, vlastních recepturách a čerstvosti. Každý den připravujeme koláče, zákusky a další sladké dobroty tak, aby bylo poznat, že za nimi stojí skutečná práce, zkušenost a láska k řemeslu.</p>
+        <div class="about-boxes">
+          <div class="about-box">
+            <div class="about-box-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <div>
+              <h4>Z výroby rovnou na prodejnu</h4>
+              <p>Pečeme čerstvě a výrobky připravujeme tak, aby se k zákazníkům dostaly co nejdříve.</p>
+            </div>
+          </div>
+          <div class="about-box">
+            <div class="about-box-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>Objednávky řešíte přímo s námi</h4>
+              <p>Zavoláte, řeknete, co potřebujete, a společně doladíme druhy, množství i termín vyzvednutí.</p>
+            </div>
+          </div>
+          <div class="about-box">
+            <div class="about-box-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </div>
+            <div>
+              <h4>Pomůžeme s větší objednávkou</h4>
+              <p>U svateb, oslav i firemních akcí poradíme s počtem kusů, výběrem druhů i balením.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-eyebrow">Recenze</span>
+      <h2>Co říkají naši zákazníci</h2>
+      <p>Velmi si vážíme každé recenze. Děkujeme za vaši přízeň a doporučení.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card fade-in">
+        <span class="review-quote">"</span>
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">„Výborné koláče, milá obsluha a všechno vždy čerstvé. Tvarohové jsou naše srdcovka, kupujeme pravidelně každý víkend.“</p>
+        <div class="review-author">
+          <div class="review-avatar">MN</div>
+          <div class="review-author-info">
+            <strong>Marie Nováková</strong>
+            <span class="review-source">Zdroj: Google</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <span class="review-quote">"</span>
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">„Objednávali jsme svatební koláčky a všichni hosté je chválili. Paní cukrářka nám poradila s množstvím, vše krásně zabalené.“</p>
+        <div class="review-author">
+          <div class="review-avatar">PS</div>
+          <div class="review-author-info">
+            <strong>Petr Svoboda</strong>
+            <span class="review-source">Zdroj: Facebook</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <span class="review-quote">"</span>
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">„Poctivá cukrárna, kam se rádi vracíme. Vždy příjemná atmosféra a všechno je takové domácí, jak má být.“</p>
+        <div class="review-author">
+          <div class="review-avatar">JK</div>
+          <div class="review-author-info">
+            <strong>Jana Kratochvílová</strong>
+            <span class="review-source">Zdroj: Google</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <span class="review-quote">"</span>
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">„Dort na narozeniny dcery byl naprosto úžasný — chuťově i vzhledově. Doporučuji všem, vřele!“</p>
+        <div class="review-author">
+          <div class="review-avatar">LH</div>
+          <div class="review-author-info">
+            <strong>Lucie Horáková</strong>
+            <span class="review-source">Zdroj: Facebook</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <span class="review-quote">"</span>
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">„Chodíme sem už roky. Větrníky a punčové řezy mají prostě nejlepší v okolí. Stálá kvalita.“</p>
+        <div class="review-author">
+          <div class="review-avatar">TD</div>
+          <div class="review-author-info">
+            <strong>Tomáš Dvořák</strong>
+            <span class="review-source">Zdroj: Google</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <span class="review-quote">"</span>
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <p class="review-text">„Pro firmu jsme objednávali chlebíčky a sladký raut. Vše super, na čas, dobré ceny a hosté nadšení.“</p>
+        <div class="review-author">
+          <div class="review-avatar">EV</div>
+          <div class="review-author-info">
+            <strong>Eva Veselá</strong>
+            <span class="review-source">Zdroj: Google</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-eyebrow">Proč si vybrat nás</span>
+      <h2>Tři důvody, proč se k nám zákazníci vrací</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+        </div>
+        <h3>Poctivé receptury</h3>
+        <p>Pečeme podle receptur, které si drží svou chuť a kvalitu. Žádné zkratky, žádné polotovary.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <h3>Výslužky na míru</h3>
+        <p>Řeknete nám počet hostů a my pomůžeme poskládat množství i druhy. Vše přesně podle vašeho přání.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Osobní přístup</h3>
+        <p>Nejsme anonymní výroba. Vše řešíte přímo s lidmi, kteří cukrárnu znají a stojí si za svojí prací.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-eyebrow">Jak to funguje</span>
+      <h2>Objednávka ve třech krocích</h2>
+    </div>
+    <div class="process-wrap">
+      <div class="steps fade-in">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Prohlédnete si nabídku</h3>
+            <p>Vyberete si z přehledných kategorií produktů — od koláčů přes zákusky až po výslužky.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Zavoláte na prodejnu</h3>
+            <p>Společně doladíme množství, druhy a termín vyzvednutí. Poradíme vám, pokud si nejste jistí.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Vyzvednete hotovou objednávku</h3>
+            <p>Objednávku si vyzvednete čerstvou přímo na prodejně v dohodnutém termínu.</p>
+          </div>
+        </div>
+      </div>
+      <div class="cta-box fade-in">
+        <div class="cta-box-deco"></div>
+        <h3>Svatby, výslužky, oslavy a firemní akce</h3>
+        <p>U větších objednávek vám rádi poradíme s počty, výběrem druhů i balením. Pomůžeme od prvního nápadu až po vyzvednutí.</p>
+        <a href="tel:+420724000000" class="btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Zavolat kvůli výslužkám
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="nabidka">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-eyebrow">Naše nabídka</span>
+      <h2>Sladké i slané dobroty z naší vitríny</h2>
+      <p>Vyberte si z přehledných kategorií. Objednávky si rádi domluvíme po telefonu.</p>
+    </div>
+    <div class="filters fade-in">
+      <button class="filter-btn active" data-filter="all">Vše</button>
+      <button class="filter-btn" data-filter="kolace">Koláče</button>
+      <button class="filter-btn" data-filter="zakusky">Zákusky</button>
+      <button class="filter-btn" data-filter="dorty">Dorty</button>
+      <button class="filter-btn" data-filter="chlebicky">Chlebíčky</button>
+      <button class="filter-btn" data-filter="cukrovi">Cukroví</button>
+      <button class="filter-btn" data-filter="svatby">Svatební výslužky</button>
+    </div>
+    <div class="products" id="products">
+      <div class="product fade-in" data-cat="kolace">
+        <div class="product-img">
+          <span class="product-tag">Domácí klasika</span>
+          <img src="https://images.unsplash.com/photo-1568571780765-9276ac8b75a2?w=500&q=80" alt="Tvarohový koláč"/>
+        </div>
+        <div class="product-body">
+          <h4>Tvarohový koláč</h4>
+          <p class="product-desc">Tvarohová náplň, marmeláda, posypka.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko</div>
+          <div class="product-foot">
+            <div class="product-price">27 Kč <small>/ 100 g</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="kolace">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=500&q=80" alt="Makový koláč"/>
+        </div>
+        <div class="product-body">
+          <h4>Makový koláč</h4>
+          <p class="product-desc">Maková náplň, světlá posypka, ovoce.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko</div>
+          <div class="product-foot">
+            <div class="product-price">27 Kč <small>/ 100 g</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="kolace">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1464195244916-405fa0a82545?w=500&q=80" alt="Ořechový koláč"/>
+        </div>
+        <div class="product-body">
+          <h4>Ořechový koláč</h4>
+          <p class="product-desc">Ořechová náplň, povidla, mandle.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko, skořápkové plody</div>
+          <div class="product-foot">
+            <div class="product-price">27 Kč <small>/ 100 g</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="kolace">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=500&q=80" alt="Povidlový koláč"/>
+        </div>
+        <div class="product-body">
+          <h4>Povidlový koláč</h4>
+          <p class="product-desc">Povidla uvnitř i nahoře, jemné těsto.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko</div>
+          <div class="product-foot">
+            <div class="product-price">25 Kč <small>/ 75 g</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="zakusky">
+        <div class="product-img">
+          <span class="product-tag">Oblíbený</span>
+          <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?w=500&q=80" alt="Větrník"/>
+        </div>
+        <div class="product-body">
+          <h4>Větrník</h4>
+          <p class="product-desc">Karamelový krém, šlehačka, poleva.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko</div>
+          <div class="product-foot">
+            <div class="product-price">65 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="zakusky">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=80" alt="Karamelový řez"/>
+        </div>
+        <div class="product-body">
+          <h4>Karamelový řez</h4>
+          <p class="product-desc">Jemný krémový zákusek s karamelem.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko</div>
+          <div class="product-foot">
+            <div class="product-price">42 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="zakusky">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80" alt="Punčový řez"/>
+        </div>
+        <div class="product-body">
+          <h4>Punčový řez</h4>
+          <p class="product-desc">Klasický barevný punčový dezert.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko</div>
+          <div class="product-foot">
+            <div class="product-price">55 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="zakusky">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=500&q=80&sat=-30" alt="Roláda"/>
+        </div>
+        <div class="product-body">
+          <h4>Roláda</h4>
+          <p class="product-desc">Různé druhy krémů a korpusů na výběr.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko</div>
+          <div class="product-foot">
+            <div class="product-price">od 195 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="zakusky">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500&q=80&hue=20" alt="Ovocný košíček"/>
+        </div>
+        <div class="product-body">
+          <h4>Ovocný košíček</h4>
+          <p class="product-desc">Čerstvé ovoce, krém, křehký košíček.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko</div>
+          <div class="product-foot">
+            <div class="product-price">42 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="dorty">
+        <div class="product-img">
+          <span class="product-tag">Na objednávku</span>
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80" alt="Dort na míru"/>
+        </div>
+        <div class="product-body">
+          <h4>Dort na míru</h4>
+          <p class="product-desc">Narozeniny, oslavy, výročí — domluvte si s námi konkrétní podobu.</p>
+          <div class="product-allergens">Alergeny: dle receptury</div>
+          <div class="product-foot">
+            <div class="product-price">od 750 Kč</div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="dorty">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500&q=80" alt="Svatební dort"/>
+        </div>
+        <div class="product-body">
+          <h4>Svatební dort</h4>
+          <p class="product-desc">Vícepatrové dorty pro váš velký den, ladění s výslužkami.</p>
+          <div class="product-allergens">Alergeny: dle receptury</div>
+          <div class="product-foot">
+            <div class="product-price">od 1 800 Kč</div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="chlebicky">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80" alt="Šunkový chlebíček"/>
+        </div>
+        <div class="product-body">
+          <h4>Šunkový chlebíček</h4>
+          <p class="product-desc">Klasický chlebíček s kvalitní šunkou a okurkou.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko, hořčice</div>
+          <div class="product-foot">
+            <div class="product-price">28 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="chlebicky">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=500&q=80" alt="Sýrový chlebíček"/>
+        </div>
+        <div class="product-body">
+          <h4>Sýrový chlebíček</h4>
+          <p class="product-desc">Sýrová pomazánka, sýr, ozdobeno čerstvou zeleninou.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko</div>
+          <div class="product-foot">
+            <div class="product-price">28 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="chlebicky">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1604152135912-04a022e23696?w=500&q=80" alt="Vajíčkový chlebíček"/>
+        </div>
+        <div class="product-body">
+          <h4>Vajíčkový chlebíček</h4>
+          <p class="product-desc">Vajíčková pomazánka s ozdobou.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko, hořčice</div>
+          <div class="product-foot">
+            <div class="product-price">28 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="chlebicky">
+        <div class="product-img">
+          <span class="product-tag">Pro oslavy</span>
+          <img src="https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=500&q=80" alt="Speciální chlebíček"/>
+        </div>
+        <div class="product-body">
+          <h4>Speciální chlebíček na oslavy</h4>
+          <p class="product-desc">Bohatě zdobené chlebíčky pro slavnostní příležitosti.</p>
+          <div class="product-allergens">Alergeny: dle receptury</div>
+          <div class="product-foot">
+            <div class="product-price">38 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="cukrovi">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1607920591413-a4dad95c5cbc?w=500&q=80" alt="Linecké"/>
+        </div>
+        <div class="product-body">
+          <h4>Linecké</h4>
+          <p class="product-desc">Klasické linecké s marmeládou, jemné a křehké.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko</div>
+          <div class="product-foot">
+            <div class="product-price">680 Kč <small>/ kg</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="cukrovi">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1481391319762-47dff72954d9?w=500&q=80" alt="Vanilkové rohlíčky"/>
+        </div>
+        <div class="product-body">
+          <h4>Vanilkové rohlíčky</h4>
+          <p class="product-desc">Tradiční rohlíčky obalené v cukru.</p>
+          <div class="product-allergens">Alergeny: lepek, mléko, skořápkové plody</div>
+          <div class="product-foot">
+            <div class="product-price">720 Kč <small>/ kg</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="cukrovi">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=500&q=80" alt="Ořechové cukroví"/>
+        </div>
+        <div class="product-body">
+          <h4>Ořechové cukroví</h4>
+          <p class="product-desc">Plněné ořechové cukroví s krémem.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko, ořechy</div>
+          <div class="product-foot">
+            <div class="product-price">780 Kč <small>/ kg</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="cukrovi svatby">
+        <div class="product-img">
+          <span class="product-tag">Na svatby</span>
+          <img src="https://images.unsplash.com/photo-1558326567-98ae2405596b?w=500&q=80" alt="Svatební cukroví"/>
+        </div>
+        <div class="product-body">
+          <h4>Svatební cukroví mix</h4>
+          <p class="product-desc">Sortiment cukroví na svatební výslužky — kombinace 6 druhů.</p>
+          <div class="product-allergens">Alergeny: dle receptury</div>
+          <div class="product-foot">
+            <div class="product-price">850 Kč <small>/ kg</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="svatby">
+        <div class="product-img">
+          <span class="product-tag">Svatby</span>
+          <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=500&q=80" alt="Svatební koláčky"/>
+        </div>
+        <div class="product-body">
+          <h4>Svatební koláčky</h4>
+          <p class="product-desc">Malé koláčky tradičně do výslužky — tvaroh, mák, povidla, ořechy.</p>
+          <div class="product-allergens">Alergeny: lepek, vejce, mléko, ořechy</div>
+          <div class="product-foot">
+            <div class="product-price">12 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+      <div class="product fade-in" data-cat="svatby">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=500&q=80" alt="Výslužková krabička"/>
+        </div>
+        <div class="product-body">
+          <h4>Výslužková krabička</h4>
+          <p class="product-desc">Připravená krabička pro hosty — koláčky, cukroví, váha cca 500 g.</p>
+          <div class="product-allergens">Alergeny: dle obsahu</div>
+          <div class="product-foot">
+            <div class="product-price">od 140 Kč <small>/ ks</small></div>
+            <a href="tel:+420724000000" class="product-btn">Objednat</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wedding" id="svatby">
+  <div class="container">
+    <div class="wedding-grid">
+      <img class="wedding-img fade-in" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=800&q=80" alt="Svatební výslužky"/>
+      <div class="wedding-text fade-in">
+        <span class="section-eyebrow">Pro váš velký den</span>
+        <h2>Svatební výslužky, koláčky a sladké krabičky na míru</h2>
+        <p>Připravíme pro vás svatební koláčky, cukroví, zákusky i kompletní výslužky. Pomůžeme s počtem kusů, výběrem druhů i vhodným balením podle počtu hostů.</p>
+        <div class="wedding-cards">
+          <div class="wedding-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Svatební koláčky
+          </div>
+          <div class="wedding-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Výslužkové krabičky
+          </div>
+          <div class="wedding-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Cukroví na oslavy
+          </div>
+          <div class="wedding-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Sladké rauty
+          </div>
+          <div class="wedding-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Firemní akce
+          </div>
+          <div class="wedding-tag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Křtiny a oslavy
+          </div>
+        </div>
+        <a href="tel:+420724000000" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          Zavolat a domluvit výslužky
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seasonal" id="sezonni">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-eyebrow">Sváteční nabídky</span>
+      <h2>Speciality pro každé roční období</h2>
+      <p>Vánoce, Velikonoce i sezónní zákusky — připravujeme vždy s ohledem na tradici.</p>
+    </div>
+    <div class="season-grid">
+      <div class="season-card fade-in">
+        <img src="https://images.unsplash.com/photo-1607920591413-a4dad95c5cbc?w=500&q=80" alt="Vánoční cukroví"/>
+        <div class="season-overlay">
+          <h3>Vánoční cukroví</h3>
+          <p>Linecké, vanilkové rohlíčky, perníky a další tradiční druhy.</p>
+        </div>
+      </div>
+      <div class="season-card fade-in">
+        <img src="https://images.unsplash.com/photo-1521967906867-14ec9d64bee8?w=500&q=80" alt="Velikonoční pečivo"/>
+        <div class="season-overlay">
+          <h3>Velikonoční pečivo</h3>
+          <p>Mazance, beránci, jidáše a velikonoční dezerty.</p>
+        </div>
+      </div>
+      <div class="season-card fade-in">
+        <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80" alt="Sezónní zákusky"/>
+        <div class="season-overlay">
+          <h3>Sezónní zákusky</h3>
+          <p>Jahodové, malinové, švestkové dle období sklizně.</p>
+        </div>
+      </div>
+      <div class="season-card fade-in">
+        <img src="https://images.unsplash.com/photo-1558326567-98ae2405596b?w=500&q=80" alt="Dárkové krabičky"/>
+        <div class="season-overlay">
+          <h3>Dárkové krabičky</h3>
+          <p>Sladký dárek pro blízké, kolegy nebo k svátku.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="section-eyebrow">Kontakt</span>
+      <h2>Ozvěte se nám — rádi vám poradíme</h2>
+      <p>Objednávky řešíme telefonicky. Stavte se přímo na prodejně nebo nám napište.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card fade-in">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <span class="label">Běžné objednávky & dorty</span>
+        <span class="value">+420 724 000 000</span>
+        <a href="tel:+420724000000" class="btn btn-primary">Zavolat</a>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <span class="label">Svatby, oslavy & akce</span>
+        <span class="value">+420 724 111 111</span>
+        <a href="tel:+420724111111" class="btn btn-primary">Zavolat</a>
+      </div>
+      <div class="contact-card fade-in">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <span class="label">E-mail pro dotazy</span>
+        <span class="value">info@cukrarna-berusky.cz</span>
+        <a href="mailto:info@cukrarna-berusky.cz" class="btn btn-primary">Napsat e-mail</a>
+      </div>
+    </div>
+    <div class="contact-info fade-in">
+      <div class="info-block">
+        <h4>Prodejna</h4>
+        <div class="address-info">
+          <strong>Cukrárna U Berušky</strong>
+          <span>Hlavní 142</span>
+          <span>763 12 Vizovice</span>
+          <span>Česká republika</span>
+        </div>
+        <a href="https://maps.google.com" target="_blank" class="btn btn-outline" style="margin-top:20px;align-self:flex-start;padding:11px 22px;font-size:.88rem">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Otevřít v Google mapách
+        </a>
+      </div>
+      <div class="info-block">
+        <h4>Otevírací doba</h4>
+        <ul class="hours-list">
+          <li><span class="day">Pondělí</span><span class="time">7:00 – 17:00</span></li>
+          <li><span class="day">Úterý</span><span class="time">7:00 – 17:00</span></li>
+          <li><span class="day">Středa</span><span class="time">7:00 – 17:00</span></li>
+          <li><span class="day">Čtvrtek</span><span class="time">7:00 – 17:00</span></li>
+          <li><span class="day">Pátek</span><span class="time">7:00 – 18:00</span></li>
+          <li><span class="day">Sobota</span><span class="time">7:00 – 12:00</span></li>
+          <li><span class="day">Neděle</span><span class="time">Zavřeno</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          </div>
+          <div class="logo-text">
+            <span class="name">U Berušky</span>
+            <span class="sub">Rodinná cukrárna</span>
+          </div>
+        </a>
+        <p class="footer-slogan">Pečeme s láskou, podle rodinných receptur — pro vás a vaše blízké.</p>
+      </div>
+      <div>
+        <h4>Nabídka</h4>
+        <ul>
+          <li><a href="#nabidka">Koláče</a></li>
+          <li><a href="#nabidka">Zákusky</a></li>
+          <li><a href="#nabidka">Dorty</a></li>
+          <li><a href="#nabidka">Chlebíčky</a></li>
+          <li><a href="#nabidka">Cukroví</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sezónní nabídky</h4>
+        <ul>
+          <li><a href="#sezonni">Vánoční cukroví</a></li>
+          <li><a href="#sezonni">Velikonoční pečivo</a></li>
+          <li><a href="#sezonni">Sezónní zákusky</a></li>
+          <li><a href="#svatby">Svatební výslužky</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <div class="footer-contact">
+          <a href="tel:+420724000000">+420 724 000 000</a>
+          <a href="mailto:info@cukrarna-berusky.cz">info@cukrarna-berusky.cz</a>
+          <span>Hlavní 142, 763 12 Vizovice</span>
+          <span>Po–Pá 7:00–17:00, So 7:00–12:00</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Cukrárna U Berušky · IČO: 12345678</span>
+      <span>Hlavní 142, 763 12 Vizovice · Všechna práva vyhrazena</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  menu.classList.toggle('open');
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('open');
+  menu.classList.remove('open');
+}));
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+const filterBtns = document.querySelectorAll('.filter-btn');
+const products = document.querySelectorAll('.product');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    products.forEach(p => {
+      const cats = p.dataset.cat.split(' ');
+      if (filter === 'all' || cats.includes(filter)) {
+        p.style.display = '';
+        setTimeout(() => { p.style.opacity = '1'; p.style.transform = 'translateY(0)'; }, 10);
+      } else {
+        p.style.opacity = '0';
+        p.style.transform = 'translateY(20px)';
+        setTimeout(() => { p.style.display = 'none'; }, 250);
+      }
+    });
+  });
+});
+
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 20) {
+    nav.style.boxShadow = '0 4px 20px rgba(90,58,43,.06)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+
+</body>
+</html>
