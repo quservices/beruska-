@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chlebíčky & Slané pečivo — Cukrárna Beruška Paskov</title>
+<meta name="description" content="Šunkové, vajíčkové, sýrové i rybí chlebíčky. Slané pečivo a raut platter na oslavy a firemní akce." />
+<meta name="theme-color" content="#c9a062" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header" id="header" style="position:fixed;background:rgba(26,20,16,.92);backdrop-filter:blur(14px)">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">Beruška</a>
+    <ul class="nav" id="nav">
+      <li class="has-drop active">
+        <a href="#">Nabídka
+          <svg class="caret" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <ul class="dropdown">
+          <li><a href="kolace.html">Koláče</a></li>
+          <li><a href="zakusky.html">Zákusky</a></li>
+          <li><a href="chlebicky.html" class="active">Chlebíčky &amp; Slané pečivo</a></li>
+          <li><a href="zavin-babovky.html">Závin, bábovky a&nbsp;pečivo</a></li>
+          <li><a href="cukrovi.html">Cukroví</a></li>
+          <li><a href="ozdoby.html">Ozdoby na&nbsp;dort</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#svatby">Svatby &amp; výslužky</a></li>
+      <li><a href="index.html#sezonni">Sváteční nabídky</a></li>
+      <li><a href="index.html#about">O nás</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <nav class="breadcrumb">
+      <a href="index.html">Domů</a>
+      <span class="sep">›</span>
+      <a href="#">Nabídka</a>
+      <span class="sep">›</span>
+      <span class="current">Chlebíčky &amp; Slané pečivo</span>
+    </nav>
+    <h1><span class="italic">Chlebíčky</span> &amp; slané pečivo</h1>
+    <p class="lead">Šunkové, vajíčkové, sýrové i&nbsp;rybí. Ideální pro&nbsp;rauty, oslavy i&nbsp;rodinné sešlosti. Připravujeme čerstvé na&nbsp;den akce.</p>
+  </div>
+</section>
+
+<section class="products">
+  <div class="container">
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="product-tag">Klasika</span>
+          <img src="https://images.unsplash.com/photo-1546548970-71785318a17b?auto=format&fit=crop&w=600&q=80" alt="Šunkový chlebíček">
+        </div>
+        <div class="product-body">
+          <div class="product-head"><h3>Šunkový chlebíček</h3><span class="product-price">32&nbsp;Kč</span></div>
+          <p>Vajíčko, dušená šunka, sterilovaná okurka a&nbsp;sýr. Tradiční složení v&nbsp;čerstvé podobě.</p>
+          <div class="product-meta"><span>80 g / ks</span><span>na objednávku</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" alt="Vajíčkový chlebíček">
+        </div>
+        <div class="product-body">
+          <div class="product-head"><h3>Vajíčkový chlebíček</h3><span class="product-price">28&nbsp;Kč</span></div>
+          <p>Krémová vajíčková pomazánka, ředkvička, pažitka.</p>
+          <div class="product-meta"><span>75 g / ks</span><span>na objednávku</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1539252554935-80c8cabf1a6f?auto=format&fit=crop&w=600&q=80" alt="Sýrový chlebíček">
+        </div>
+        <div class="product-body">
+          <div class="product-head"><h3>Sýrový chlebíček</h3><span class="product-price">30&nbsp;Kč</span></div>
+          <p>Mix sýrů, vlašský ořech, hroznové víno. Oblíbený k&nbsp;vínu.</p>
+          <div class="product-meta"><span>75 g / ks</span><span>na objednávku</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=600&q=80" alt="Rybí chlebíček">
+        </div>
+        <div class="product-body">
+          <div class="product-head"><h3>Rybí (tuňákový)</h3><span class="product-price">36&nbsp;Kč</span></div>
+          <p>Tuňáková pomazánka, plátek vejce, kapary, citron.</p>
+          <div class="product-meta"><span>80 g / ks</span><span>na objednávku</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1620921568790-c1cf8984624c?auto=format&fit=crop&w=600&q=80" alt="Slané pečivo">
+        </div>
+        <div class="product-body">
+          <div class="product-head"><h3>Slané pečivo (mix)</h3><span class="product-price">340&nbsp;Kč/kg</span></div>
+          <p>Tyčinky, slané rohlíčky, sýrové koláčky. Ideální na&nbsp;rauty a&nbsp;degustace.</p>
+          <div class="product-meta"><span>kg</span><span>na objednávku</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="product-tag">Pro firmy</span>
+          <img src="https://images.unsplash.com/photo-1559054663-e8d23213f55c?auto=format&fit=crop&w=600&q=80" alt="Raut platter">
+        </div>
+        <div class="product-body">
+          <div class="product-head"><h3>Raut platter (20&nbsp;ks)</h3><span class="product-price">od&nbsp;780&nbsp;Kč</span></div>
+          <p>Mix 20&nbsp;ks chlebíčků různých druhů, krásně naservírováno na&nbsp;tácu.</p>
+          <div class="product-meta"><span>20 ks</span><span>na objednávku</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Jak objednat</span>
+      <h2>Důležité <span class="italic">k&nbsp;objednávce</span></h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Vždy na&nbsp;objednávku</h3>
+        <p>Chlebíčky připravujeme čerstvé na&nbsp;den vyzvednutí. Objednávejte minimálně <strong>2&nbsp;dny předem</strong>.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        </div>
+        <h3>Pro&nbsp;rauty a&nbsp;firmy</h3>
+        <p>Pro&nbsp;firemní akce a&nbsp;větší rauty (50+&nbsp;ks) doporučujeme volat <strong>týden předem</strong>. Poradíme se&nbsp;složením i&nbsp;servisem.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a2 2 0 011.94 1.51l.7 2.8a2 2 0 01-.5 1.93l-1.27 1.26a16 16 0 006.36 6.36l1.26-1.27a2 2 0 011.93-.5l2.8.7A2 2 0 0121 17.72V20a2 2 0 01-2 2h-1C9.72 22 2 14.28 2 5V4"/></svg>
+        </div>
+        <h3>Volejte na&nbsp;prodejnu</h3>
+        <p>Objednávky telefonicky na&nbsp;<a href="tel:+420775982575" style="color:var(--accent-dark);font-weight:600">775&nbsp;982&nbsp;575</a>. Domluvíme druhy, počty i&nbsp;termín.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wedding-callout solo">
+  <div class="container">
+    <div class="wedding-box">
+      <div class="wedding-text">
+        <h3>Firemní akce, raut nebo&nbsp;svatba?</h3>
+        <p>Větší objednávky chlebíčků a&nbsp;slaného pečiva &mdash; volejte přímo Michaele na&nbsp;<strong>608&nbsp;613&nbsp;101</strong>.</p>
+      </div>
+      <div class="wedding-actions">
+        <a href="tel:+420608613101" class="btn btn-primary">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a2 2 0 011.94 1.51l.7 2.8a2 2 0 01-.5 1.93l-1.27 1.26a16 16 0 006.36 6.36l1.26-1.27a2 2 0 011.93-.5l2.8.7A2 2 0 0121 17.72V20a2 2 0 01-2 2h-1C9.72 22 2 14.28 2 5V4"/></svg>
+          608 613 101
+        </a>
+        <a href="index.html#kontakt" class="btn btn-outline">Kontakty &amp; otevírací doba</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">Beruška</div>
+        <div class="tagline">Ruční výroba · od&nbsp;roku 1997</div>
+        <p>Rodinná cukrárna v&nbsp;Paskově. Pečeme každý den podle původních rodinných receptur.</p>
+        <div class="meta">Cukrárna Beruška<br>IČO: 23915757<br>Náměstí 44, Paskov 739&nbsp;21</div>
+      </div>
+      <div>
+        <h4>Nabídka</h4>
+        <ul>
+          <li><a href="kolace.html">Koláče &amp; Frgály</a></li>
+          <li><a href="zakusky.html">Zákusky &amp; Dezerty</a></li>
+          <li><a href="chlebicky.html">Chlebíčky</a></li>
+          <li><a href="zavin-babovky.html">Závin &amp; bábovky</a></li>
+          <li><a href="cukrovi.html">Cukroví</a></li>
+          <li><a href="ozdoby.html">Ozdoby na&nbsp;dort</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sezónně</h4>
+        <ul>
+          <li><a href="index.html#sezonni">Velikonoce</a></li>
+          <li><a href="index.html#sezonni">Vánoce</a></li>
+          <li><a href="index.html#svatby">Svatby &amp; výslužky</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul class="footer-contact-list">
+          <li><span class="lbl">Prodejna</span><a href="tel:+420775982575"><strong>775&nbsp;982&nbsp;575</strong></a></li>
+          <li><span class="lbl">Svatby &mdash; Michaela</span><a href="tel:+420608613101"><strong>608&nbsp;613&nbsp;101</strong></a></li>
+          <li><span class="lbl">Výrobna</span><a href="tel:+420774853864"><strong>774&nbsp;853&nbsp;864</strong></a></li>
+          <li><span class="lbl">E-mail</span><a href="mailto:cukrarna.beruska@seznam.cz">cukrarna.beruska@seznam.cz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 1997&ndash;<span id="year">2026</span> Cukrárna Beruška · IČO: 23915757 · Náměstí 44, Paskov 739&nbsp;21
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Koláče a frgály — Cukrárna Beruška Paskov</title>
+<meta name="description" content="Tvarohové, makové, ořechové a povidlové koláče i valašské frgály. Pečeme každý den podle původních rodinných receptur od roku 1997." />
+<meta name="theme-color" content="#c9a062" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header" id="header" style="position:fixed;background:rgba(26,20,16,.92);backdrop-filter:blur(14px)">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">Beruška</a>
+    <ul class="nav" id="nav">
+      <li class="has-drop active">
+        <a href="#">Nabídka
+          <svg class="caret" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <ul class="dropdown">
+          <li><a href="kolace.html" class="active">Koláče</a></li>
+          <li><a href="zakusky.html">Zákusky</a></li>
+          <li><a href="chlebicky.html">Chlebíčky &amp; Slané pečivo</a></li>
+          <li><a href="zavin-babovky.html">Závin, bábovky a&nbsp;pečivo</a></li>
+          <li><a href="cukrovi.html">Cukroví</a></li>
+          <li><a href="ozdoby.html">Ozdoby na&nbsp;dort</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#svatby">Svatby &amp; výslužky</a></li>
+      <li><a href="index.html#sezonni">Sváteční nabídky</a></li>
+      <li><a href="index.html#about">O nás</a></li>
+      <li><a href="index.html#kontakt">Kontakt</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <nav class="breadcrumb">
+      <a href="index.html">Domů</a>
+      <span class="sep">›</span>
+      <a href="#">Nabídka</a>
+      <span class="sep">›</span>
+      <span class="current">Koláče</span>
+    </nav>
+    <h1><span class="italic">Koláče</span> a&nbsp;frgály</h1>
+    <p class="lead">Tradice od&nbsp;roku 1997 &mdash; tvarohové, makové, ořechové, povidlové. A&nbsp;klasický valašský frgál na&nbsp;rodinné oslavy a&nbsp;svatby.</p>
+  </div>
+</section>
+
+<section class="products" style="padding-top:60px">
+  <div class="container">
+    <figure style="margin:0 auto 60px;max-width:1080px;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-lg)">
+      <img src="img/kolace-nabidka.jpg" alt="Nabídka koláčů — všechny druhy" style="width:100%;display:block">
+    </figure>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="product-tag">Bestseller</span>
+          <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=600&q=80" alt="Tvarohový koláč">
+        </div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>Tvarohový koláč</h3>
+            <span class="product-price">28&nbsp;Kč</span>
+          </div>
+          <p>Domácí kynuté těsto, jemný tvarohový krém uvnitř. Náplň skrytá v&nbsp;těstě, díky tomu déle vláčný.</p>
+          <div class="product-meta"><span>cca 100 g / ks</span><span>denně</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80" alt="Makový koláč stříhaný">
+        </div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>Makový koláč <span style="font-weight:500;color:var(--muted);font-size:.95rem">stříhaný</span></h3>
+            <span class="product-price">28&nbsp;Kč</span>
+          </div>
+          <p>Pravý čerstvě mletý mák uzavřený v&nbsp;těstě a&nbsp;po&nbsp;upečení stříhaný. Déle si&nbsp;drží čerstvost.</p>
+          <div class="product-meta"><span>cca 100 g / ks</span><span>denně</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1601000787963-37d4f1d8a8e9?auto=format&fit=crop&w=600&q=80" alt="Ořechový koláč">
+        </div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>Ořechový koláč</h3>
+            <span class="product-price">32&nbsp;Kč</span>
+          </div>
+          <p>Bohatá vlašská náplň uvnitř těsta. Sypaný moučkovým cukrem &mdash; pro&nbsp;milovníky ořechů.</p>
+          <div class="product-meta"><span>cca 100 g / ks</span><span>denně</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="product-tag">Kombo</span>
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=600&q=80" alt="Povidlo-mák koláč">
+        </div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>Povidlo-mák</h3>
+            <span class="product-price">28&nbsp;Kč</span>
+          </div>
+          <p>Kombinace domácích švestkových povidel a&nbsp;čerstvě mletého máku &mdash; náplně na&nbsp;povrchu.</p>
+          <div class="product-meta"><span>cca 100 g / ks</span><span>denně</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="product-tag">Kombo</span>
+          <img src="https://images.unsplash.com/photo-1565299543923-37dd37887442?auto=format&fit=crop&w=600&q=80" alt="Povidlo-tvaroh koláč">
+        </div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>Povidlo-tvaroh</h3>
+            <span class="product-price">28&nbsp;Kč</span>
+          </div>
+          <p>Dvojkombinace povidel a&nbsp;tvarohového krému, obě náplně viditelné na&nbsp;povrchu koláče.</p>
+          <div class="product-meta"><span>cca 100 g / ks</span><span>denně</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1551404973-761c83cd8339?auto=format&fit=crop&w=600&q=80" alt="Povidlový koláč">
+        </div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>Povidlový koláč</h3>
+            <span class="product-price">25&nbsp;Kč</span>
+          </div>
+          <p>Klasická švestková povidla domácí výroby, máslový posyp. Tradiční chuť z&nbsp;dětství.</p>
+          <div class="product-meta"><span>cca 90 g / ks</span><span>denně</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="product-tag">Velký formát</span>
+          <img src="https://images.unsplash.com/photo-1612203985729-70726954388c?auto=format&fit=crop&w=600&q=80" alt="Frgál valašský">
+        </div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>Frgál valašský</h3>
+            <span class="product-price">220&nbsp;Kč</span>
+          </div>
+          <p>Velký valašský koláč ~&nbsp;38&nbsp;cm. Na&nbsp;výběr: hruška, mák, tvaroh nebo&nbsp;povidla.</p>
+          <div class="product-meta"><span>cca 800 g</span><span>na objednávku</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="product-tag">Na svatbu</span>
+          <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80" alt="Svatební mini koláček">
+        </div>
+        <div class="product-body">
+          <div class="product-head">
+            <h3>Svatební mini koláček</h3>
+            <span class="product-price">12&nbsp;Kč</span>
+          </div>
+          <p>Malé koláčky pro&nbsp;výslužky &mdash; tvaroh, mák nebo&nbsp;povidla. Min. odběr 30&nbsp;ks.</p>
+          <div class="product-meta"><span>30 g / ks</span><span>na objednávku</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow">Jak objednat</span>
+      <h2>Důležité <span class="italic">k&nbsp;objednávce</span></h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <h3>Klasické koláče</h3>
+        <p>Tvarohový, makový, ořechový a&nbsp;povidlový pečeme denně. Stačí přijít na&nbsp;prodejnu nebo zavolat den předem na&nbsp;větší množství.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        </div>
+        <h3>Frgály &amp; mini koláčky</h3>
+        <p>Na&nbsp;frgály a&nbsp;svatební mini koláčky doporučujeme objednat <strong>min. 5&nbsp;dní předem</strong>. Pro&nbsp;hlavní svatební sezónu klidně i&nbsp;3&nbsp;měsíce.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a2 2 0 011.94 1.51l.7 2.8a2 2 0 01-.5 1.93l-1.27 1.26a16 16 0 006.36 6.36l1.26-1.27a2 2 0 011.93-.5l2.8.7A2 2 0 0121 17.72V20a2 2 0 01-2 2h-1C9.72 22 2 14.28 2 5V4"/></svg>
+        </div>
+        <h3>Volejte na&nbsp;prodejnu</h3>
+        <p>Objednávky a&nbsp;dotazy nejlépe telefonicky na&nbsp;<a href="tel:+420775982575" style="color:var(--accent-dark);font-weight:600">775&nbsp;982&nbsp;575</a>. Domluvíme druhy i&nbsp;termín vyzvednutí.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wedding-callout solo">
+  <div class="container">
+    <div class="wedding-box">
+      <div class="wedding-text">
+        <h3>Svatba, křtiny nebo&nbsp;velká rodinná oslava?</h3>
+        <p>Pro&nbsp;svatební výslužky a&nbsp;větší akce volejte přímo Michaele na&nbsp;<strong>608&nbsp;613&nbsp;101</strong>. Společně vybereme druhy i&nbsp;množství.</p>
+      </div>
+      <div class="wedding-actions">
+        <a href="tel:+420608613101" class="btn btn-primary">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.28a2 2 0 011.94 1.51l.7 2.8a2 2 0 01-.5 1.93l-1.27 1.26a16 16 0 006.36 6.36l1.26-1.27a2 2 0 011.93-.5l2.8.7A2 2 0 0121 17.72V20a2 2 0 01-2 2h-1C9.72 22 2 14.28 2 5V4"/></svg>
+          608 613 101
+        </a>
+        <a href="index.html#kontakt" class="btn btn-outline">Kontakty &amp; otevírací doba</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">Beruška</div>
+        <div class="tagline">Ruční výroba · od&nbsp;roku 1997</div>
+        <p>Rodinná cukrárna v&nbsp;Paskově. Pečeme každý den podle původních rodinných receptur.</p>
+        <div class="meta">
+          Cukrárna Beruška<br>
+          IČO: 23915757<br>
+          Náměstí 44, Paskov 739&nbsp;21
+        </div>
+      </div>
+      <div>
+        <h4>Nabídka</h4>
+        <ul>
+          <li><a href="kolace.html">Koláče &amp; Frgály</a></li>
+          <li><a href="zakusky.html">Zákusky &amp; Dezerty</a></li>
+          <li><a href="chlebicky.html">Chlebíčky</a></li>
+          <li><a href="zavin-babovky.html">Závin &amp; bábovky</a></li>
+          <li><a href="cukrovi.html">Cukroví</a></li>
+          <li><a href="ozdoby.html">Ozdoby na&nbsp;dort</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Sezónně</h4>
+        <ul>
+          <li><a href="index.html#sezonni">Velikonoce</a></li>
+          <li><a href="index.html#sezonni">Vánoce</a></li>
+          <li><a href="index.html#svatby">Svatby &amp; výslužky</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul class="footer-contact-list">
+          <li><span class="lbl">Prodejna</span><a href="tel:+420775982575"><strong>775&nbsp;982&nbsp;575</strong></a></li>
+          <li><span class="lbl">Svatby &mdash; Michaela</span><a href="tel:+420608613101"><strong>608&nbsp;613&nbsp;101</strong></a></li>
+          <li><span class="lbl">Výrobna</span><a href="tel:+420774853864"><strong>774&nbsp;853&nbsp;864</strong></a></li>
+          <li><span class="lbl">E-mail</span><a href="mailto:cukrarna.beruska@seznam.cz">cukrarna.beruska@seznam.cz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 1997&ndash;<span id="year">2026</span> Cukrárna Beruška · IČO: 23915757 · Náměstí 44, Paskov 739&nbsp;21
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
